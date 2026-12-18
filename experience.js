@@ -26,3 +26,20 @@ if(!reduced && 'IntersectionObserver' in window){
  }),{threshold:0.12});
  document.querySelectorAll('.heading,.job,.infra-map,.case-lab,.project').forEach(el=>observer.observe(el));
 }
+
+// Consistent keyboard selection for the scenario and development controls.
+for (const selector of ['[data-case]', '[data-arch]']) {
+ const items = [...document.querySelectorAll(selector)];
+ items.forEach((item, index) => item.addEventListener('keydown', event => {
+  let nextIndex;
+  if (event.key === 'Home') nextIndex = 0;
+  else if (event.key === 'End') nextIndex = items.length - 1;
+  else if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(event.key)) {
+   const direction = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : -1;
+   nextIndex = (index + direction + items.length) % items.length;
+  } else return;
+  event.preventDefault();
+  items[nextIndex].focus();
+  items[nextIndex].click();
+ }));
+}

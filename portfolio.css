@@ -286,3 +286,26 @@ body{background:#000}
 .emblem-stage[data-motion="hover"] .emblem-face,.emblem-stage[data-motion="pulse"] .emblem-face{filter:drop-shadow(0 3px 5px #448aff26)}
 @media(max-width:760px){.emblem-stage{width:86px;height:54px;perspective:330px}.hero-brand-line{gap:12px}}
 @media(prefers-reduced-motion:reduce){.emblem-volume{will-change:auto;transform:none!important}.emblem-shine{display:none}.emblem-stage[data-motion] .emblem-face{filter:none}}
+
+/* Keep wrapped links compact on small screens without reducing their hit area. */
+@media(max-width:760px){
+ .hero-copy .social{row-gap:0;column-gap:14px}
+ .hero-copy .social a{min-height:44px}
+ .hero-specialties span,.hero-specialties a{min-height:34px;display:inline-flex;align-items:center}
+ .capability-copy a,.dev-skill-heading a{min-height:44px}
+ .rack-hotspot{touch-action:manipulation}
+}
+
+/* A lightweight reading-position cue for this long-form portfolio.
+   Unsupported browsers keep the existing header. Reduced-motion users see no cue. */
+@supports (animation-timeline: scroll(root block)){
+ @media(prefers-reduced-motion:no-preference){
+  .site-header::after{
+   content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;
+   background:#448AFF;transform:scaleX(0);transform-origin:left center;
+   pointer-events:none;animation:reading-progress linear both;
+   animation-timeline:scroll(root block);
+  }
+  @keyframes reading-progress{to{transform:scaleX(1)}}
+ }
+}

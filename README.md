@@ -14,7 +14,7 @@ Personal portfolio of an IT Infrastructure & Network Support Engineer based in S
 
 ## Technology
 
-HTML5, CSS3, vanilla JavaScript, SVG, and a locally bundled GSAP animation library. The site is static and does not require a database, backend, API key, or build dependencies.
+HTML5, CSS3, vanilla JavaScript, SVG, and a locally bundled GSAP animation library. The site is static and does not require a database, backend, API key, or build dependencies. CSS scroll-driven motion is progressively enhanced, with GSAP for pointer and emblem interactions. Employer logos use optimized transparent WebP assets; the original PNGs are retained as masters.
 
 ## Run locally
 
@@ -35,3 +35,13 @@ Vercel is connected to this GitHub repository. The `main` branch is intended for
 ## Assets and third-party software
 
 The résumé, personal emblem, and portfolio content are presented for recruitment purposes. Employer logos and Cisco badge artwork retain their respective owners' rights. GSAP is bundled under its applicable license; see `vendor/GSAP-README.md`. No additional license is declared for the original portfolio materials.
+
+## Quality checks
+
+Run the dependency-free Node.js checks before deploying changes:
+
+```sh
+node --test tests/portfolio.test.mjs
+```
+
+The checks cover internal navigation and assets, page metadata, script syntax, résumé file presence and all four credential URLs. They complement browser-based responsive and interaction checks.
