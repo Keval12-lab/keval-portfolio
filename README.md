@@ -30,6 +30,8 @@ Open http://localhost:8080. Use `development.html` for the separate development 
 
 The production website is hosted on Vercel. The repository root contains the deployed HTML, assets and `vercel.json` configuration; no build step is required.
 
+Vercel is connected to this GitHub repository. The `main` branch is intended for production updates: commit reviewed changes to `main`, then check the project's deployment status before sharing the live link.
+
 ## Assets and third-party software
 
 The résumé, personal emblem, and portfolio content are presented for recruitment purposes. Employer logos and Cisco badge artwork retain their respective owners' rights. GSAP is bundled under its applicable license; see `vendor/GSAP-README.md`. No additional license is declared for the original portfolio materials.
