@@ -1,47 +1,8 @@
-# Keval Rathod — Portfolio
+# Keval Rathod — IT Infrastructure & Network Support
 
-Personal portfolio of an IT Infrastructure & Network Support Engineer based in Surat, Gujarat, India.
+React + TypeScript + Vite, GSAP entrance/scroll motion, original Blender/Cycles artwork and on-demand Three.js model inspection with an accessible rendered fallback. The illustrated equipment and topology are not photographs or diagrams of actual employers. Career numbers and coursework retain the supplied résumé and professional history. Project diagrams are conceptual; public demos and individual repository links are used where available.
 
-**Live site:** [kevalrathod.vercel.app](https://kevalrathod.vercel.app/)  
-**Development projects:** [Development portfolio](https://kevalrathod.vercel.app/development.html)
+## Run
+`npm ci`, then `npm run build`, `npm run preview`. `npm run test` runs the browser tests with Playwright. The build reconstructs original binary assets from the versioned base64 transport in assets-pack (needed for text-only repository upload); no network, secret or API is needed to reconstruct the artwork. The editable original .blend and creation scripts are included in that archive. The existing résumé, employer logos, badges and KR SVG are copied from repository root.
 
-## What it includes
-
-- Professional experience, infrastructure skills, and verified Cisco credentials.
-- Interactive enterprise infrastructure illustration and separate development portfolio.
-- KR Infinity Join SVG emblem with GSAP motion, pointer interaction, touch feedback, and reduced-motion support.
-- Responsive layouts, résumé download, SEO metadata, and social preview images.
-
-## Technology
-
-HTML5, CSS3, vanilla JavaScript, SVG, and a locally bundled GSAP animation library. The site is static and does not require a database, backend, API key, or build dependencies. CSS scroll-driven motion is progressively enhanced, with GSAP for pointer and emblem interactions. Employer logos use optimized transparent WebP assets; the original PNGs are retained as masters.
-
-## Run locally
-
-From the repository root, run:
-
-```sh
-python -m http.server 8080
-```
-
-Open http://localhost:8080. Use `development.html` for the separate development page.
-
-## Deployment
-
-The production website is hosted on Vercel. The repository root contains the deployed HTML, assets and `vercel.json` configuration; no build step is required.
-
-Vercel is connected to this GitHub repository. The `main` branch is intended for production updates: commit reviewed changes to `main`, then check the project's deployment status before sharing the live link.
-
-## Assets and third-party software
-
-The résumé, personal emblem, and portfolio content are presented for recruitment purposes. Employer logos and Cisco badge artwork retain their respective owners' rights. GSAP is bundled under its applicable license; see `vendor/GSAP-README.md`. No additional license is declared for the original portfolio materials.
-
-## Quality checks
-
-Run the dependency-free Node.js checks before deploying changes:
-
-```sh
-node --test tests/portfolio.test.mjs
-```
-
-The checks cover internal navigation and assets, page metadata, script syntax, résumé file presence and all four credential URLs. They complement browser-based responsive and interaction checks.
+Vercel follows main, builds with npm ci, and publishes dist. The heavy 3D renderer and compressed mesh are fetched only when requested. The existing /development.html URL is retained.
