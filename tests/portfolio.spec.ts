@@ -42,7 +42,7 @@ test('mobile tap feedback and scroll progress',async({browser})=>{
 
 test('desktop cursor follows pointer and background tap is visible',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'});await page.setViewportSize({width:1440,height:900});await page.goto('/');
- await page.mouse.move(210,180);await expect(page.locator('.cursor-light')).toHaveAttribute('data-visible','true');
+ await page.locator('h1').waitFor();await expect.poll(async()=>{await page.mouse.move(209,179);await page.mouse.move(210,180);return page.locator('.cursor-light').getAttribute('data-visible')}).toBe('true');
  await expect.poll(()=>page.locator('.cursor-light').evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).e)).toBe(210);
  await page.mouse.move(400,220);await expect.poll(()=>page.locator('.cursor-light').evaluate(el=>new DOMMatrix(getComputedStyle(el).transform).e)).toBe(400);
  await page.locator('.hero-name').click();await expect(page.locator('.tap-pulse')).toHaveCount(1);await expect(page.locator('.tap-pulse')).toHaveCount(0,{timeout:2000});
