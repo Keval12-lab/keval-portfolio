@@ -16,3 +16,12 @@ for(const width of [320,390,768,1024,1440])test('responsive '+width,async({page}
  const r=await page.request.get('/Keval-Rathod-Resume.pdf');expect(r.ok()).toBeTruthy();expect((await r.body()).subarray(0,4).toString()).toBe('%PDF');
 });
 test('on-demand three.js model and runtime',async({page})=>{await page.setViewportSize({width:1440,height:900});const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));const fetched:string[]=[];page.on('request',r=>fetched.push(r.url()));await page.goto('/');await expect(page.locator('.rack-stage img')).toBeVisible();expect(fetched.some(t=>t.includes('rack-model.bin.gz'))).toBe(false);await page.getByRole('button',{name:'Inspect in 3D'}).click();await expect(page.locator('.live-canvas canvas')).toBeVisible({timeout:20000});await expect(page.locator('.viewer-status')).toHaveCount(0,{timeout:20000});expect(fetched.some(t=>t.includes('rack-model.bin.gz'))).toBe(true);await page.locator('.live-canvas canvas').press('ArrowRight');await expect(page.getByRole('button',{name:'Exit 3D'})).toBeVisible();await page.getByRole('button',{name:'Exit 3D'}).click();await expect(page.locator('.rack-image')).toBeVisible();expect(errors).toEqual([])});
+
+test('motion-enabled interaction and live Mandir link',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/');await page.locator('.rack-stage').hover();await page.locator('.hero-copy').hover();
+ await page.locator('#projects').scrollIntoViewIfNeeded();
+ await expect(page.getByRole('link',{name:'Live temple website'})).toHaveAttribute('href','https://omkarbhathijimandir.in/');
+ await page.waitForTimeout(700);expect(errors).toEqual([]);
+});
