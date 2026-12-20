@@ -41,3 +41,14 @@
 @keyframes panel-in{from{transform:translateY(8px);opacity:.86}to{transform:translateY(0);opacity:1}}
 @keyframes selection-flash{from{background-color:#254d80}to{background-color:#132743}}
 @keyframes node-confirm{0%{transform:scale(.83)}45%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+/* Pointer-visible feedback across the whole page, without replacing the native cursor. */
+.cursor-light{display:none;pointer-events:none;position:fixed;top:0;left:0;width:0;height:0;z-index:49;opacity:0}
+.cursor-light::before{content:"";position:absolute;left:-98px;top:-98px;width:196px;height:196px;border-radius:50%;background:radial-gradient(circle,rgba(68,138,255,.18) 0%,rgba(68,138,255,.075) 34%,transparent 70%);pointer-events:none}
+.cursor-light span{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border:1.5px solid #80b6ff;border-radius:50%;box-shadow:0 0 9px #448aff88;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.cursor-light[data-visible="true"]{opacity:1}
+.cursor-light[data-active="true"] span{transform:scale(1.5);border-color:#c7e2ff;background:#448aff1c}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cursor-light{display:block}}
+.tap-pulse{width:46px;height:46px;border:2px solid #8bc2ff;background:radial-gradient(circle,#b8dcff33,transparent 72%);box-shadow:0 0 18px #448aff99;z-index:100;pointer-events:none;transform:translate(-50%,-50%)}
+.tap-pulse::before{content:"";position:absolute;inset:6px;border:1px solid #d2e8ff;border-radius:50%}
+.tap-pulse.static{width:34px;height:34px;box-shadow:none;opacity:.9}
