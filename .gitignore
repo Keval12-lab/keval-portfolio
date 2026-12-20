@@ -7,3 +7,5 @@ playwright-report/
 test-results/
 public/motion/
 artwork/*.blend1
+
+public/audit-assets/
