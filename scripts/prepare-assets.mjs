@@ -10,3 +10,9 @@ if(!existsSync('public/motion/rack-hero.webp')){
  const target=join(tmpdir(),'keval-motion-'+process.pid+'.tgz');writeFileSync(target,Buffer.from(files.map(f=>readFileSync(join('assets-pack',f),'utf8')).join(''),'base64'));
  try{execFileSync('tar',['-xzf',target,'-C','.'],{stdio:'inherit'})}finally{const {unlinkSync}=await import('node:fs');unlinkSync(target)}
 }
+
+// Rebuild size-optimized derivatives preserved in the source transport.
+const optimized=readdirSync('assets-pack').filter(f=>f.startsWith('audit-')).sort();
+if(!optimized.length)throw Error('Missing optimized assets');
+const auditTar=join(tmpdir(),'keval-audit-'+process.pid+'.tgz');writeFileSync(auditTar,Buffer.from(optimized.map(f=>readFileSync(join('assets-pack',f),'utf8')).join(''),'base64'));
+try{execFileSync('tar',['-xzf',auditTar,'-C','.'],{stdio:'inherit'})}finally{const {unlinkSync}=await import('node:fs');unlinkSync(auditTar)}
