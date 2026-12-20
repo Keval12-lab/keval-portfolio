@@ -25,3 +25,17 @@ test('motion-enabled interaction and live Mandir link',async({page})=>{
  await expect(page.getByRole('link',{name:'Live temple website'})).toHaveAttribute('href','https://omkarbhathijimandir.in/');
  await page.waitForTimeout(700);expect(errors).toEqual([]);
 });
+
+test('mobile tap feedback and scroll progress',async({browser})=>{
+ const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'no-preference'});
+ try{
+  const page=await context.newPage();const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:4174/');
+  await page.getByRole('button',{name:'Explore Storage'}).tap();
+  await expect(page.getByRole('heading',{name:'Shared storage & backup'})).toBeVisible();
+  await expect(page.locator('.tap-pulse')).toHaveCount(1);
+  await expect(page.locator('.tap-pulse')).toHaveCount(0,{timeout:2000});
+  await page.locator('#projects').scrollIntoViewIfNeeded();await expect.poll(async()=>page.locator('.reading-progress').evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).a)).toBeGreaterThan(0);
+  expect(errors).toEqual([]);
+ }finally{await context.close()}
+});

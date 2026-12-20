@@ -17,3 +17,27 @@
 
 /* Avoid expensive filters on small, touch-oriented viewports. */
 @media(max-width:640px){.header{background:#080a0e;backdrop-filter:none}.rack-image{filter:none;will-change:auto}.hero-media{animation:none}}
+
+/* Tactile motion: native composited animations, no continuous polling. */
+.reading-progress{position:fixed;z-index:50;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#448aff,#a9d2ff);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.tap-pulse{position:fixed;width:34px;height:34px;border:1px solid #9ac8ff;border-radius:50%;background:#448aff1c;z-index:60;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .btn,.rack-tabs button,.top-node,.scenario-list button,.hotspot,.inspect,summary{transition:transform .18s cubic-bezier(.2,.7,.3,1),background-color .24s,border-color .24s,color .24s}
+  .btn:active,.rack-tabs button:active,.top-node:active,.scenario-list button:active,.hotspot:active,.inspect:active,summary:active{transform:scale(.96)}
+  .panel-motion{animation:panel-in .42s cubic-bezier(.22,.8,.22,1) both}
+  .rack-tabs button[aria-pressed=true]{animation:selection-flash .45s ease-out}
+  .hotspot.selected>span{animation:node-confirm .7s ease-out 2}
+  .section-title.revealed .kicker>span{animation:node-confirm .65s ease-out}
+  .project-card,.skill-group,.job,.badge-card{transition:border-color .24s,transform .24s,box-shadow .24s}
+  .project-card:focus-within,.skill-group:focus-within{border-color:#448aff}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .project-card:hover,.skill-group:hover,.badge-card:hover{transform:translateY(-4px);border-color:#537eaf;box-shadow:0 10px 28px #448aff13}
+  .job:hover{border-color:#537eaf}
+}
+@media(hover:none) and (prefers-reduced-motion:no-preference){
+  .rack-stage:active .rack-image:not(.hide){transform:scale(.985)}
+}
+@keyframes panel-in{from{transform:translateY(8px);opacity:.86}to{transform:translateY(0);opacity:1}}
+@keyframes selection-flash{from{background-color:#254d80}to{background-color:#132743}}
+@keyframes node-confirm{0%{transform:scale(.83)}45%{transform:scale(1.2)}100%{transform:scale(1)}}
